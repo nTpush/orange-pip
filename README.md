@@ -25,7 +25,7 @@
 
 用 Xcode 打开 `AndTime/AndTime.xcodeproj`，选择 iOS 模拟器直接 Build。
 
-> **字体说明**：`AndTime/AndTime/Resources/Fonts/` 下的两个字体文件（`ZJYHX.ttf`、`Xionghaiziti.ttf`）因授权待确认，未随公开仓库分发。本地构建前请把这两个文件放回该目录；或在 `Info.plist` 的 `UIAppFonts` 与 `Models/Theme.swift` 中换成你自己的字体。
+> **字体说明**：内嵌字体为霞鹜文楷（LXGW WenKai）子集化并改名后的 `PipWenKai-Regular.ttf`（3.5 MB，含完整 GB2312 常用字，覆盖用户自填内容）与 `PipWenKai-Medium.ttf`（339 KB，仅用于固定点缀文案），共 3.87 MB，遵循 SIL OFL 1.1，授权全文见 `AndTime/AndTime/Resources/Fonts/OFL-LXGWWenKai.txt`。改名是为了遵守 OFL 的保留字体名条款；新增固定 UI 文案后需用新字重重新子集化 Medium。
 
 构建后可运行离线自检：
 

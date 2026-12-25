@@ -20,5 +20,5 @@ font_preview.png
 # Private evidence originals (watermarked / third-party stock) — not for public repo
 asset_provenance/originals/
 
-# Commercial fonts (license pending; restore locally before building)
-AndTime/AndTime/Resources/Fonts/*.ttf
+# Local backup of old commercial fonts (not part of the build)
+.local_fonts_backup/

@@ -72,10 +72,10 @@ let iconCatalog: [(String, String)] = [
 ]
 
 enum AppFont {
-    /// 圆润手写标题字体（内嵌离线，不联网）
-    static let roundName = "ZJYHX"
-    /// 涂鸦强调字体，仅用于少量点缀短句
-    static let playfulName = "xionghaiziti"
+    /// 霞鹜文楷子集化改名版（SIL OFL 1.1，内嵌离线），正文与标题
+    static let roundName = "PipWenKai-Regular"
+    /// 同族 Medium 字重，仅用于少量点缀短句
+    static let playfulName = "PipWenKai-Medium"
 
     static func round(_ size: CGFloat) -> Font { .custom(roundName, size: size) }
     static func playful(_ size: CGFloat) -> Font { .custom(playfulName, size: size) }

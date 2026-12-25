@@ -21,7 +21,7 @@
 | F1 | 9 个基础表情 → `Expressions/expr_{shy,smug,blank,angry,cry,laugh,sad,wink,grin}` | `F1_expr_sheet_3500.png`（3500²） | 用户下载：`~/Downloads/tukuppt_5e8705dadb1fd1585907162375.png`，图库 PPT 素材 | `92e11c36378ca358c32615e948c191b4` | 按表情中心裁 9 格 → 边界 flood fill 去白底 → 统一 256×256；`grin` 后因右侧缺角改用 `expr_laugh` 覆盖 |
 | F2 | 7 个扩展表情 → `Expressions/expr_{dull,surprised,confused,sob,star,joytears,sweat}` | `F2_expr_sheet_1920.jpg`（1920²） | `clipboard-2026-12-24T07-17-18-072Z-943716d0.jpg`，豆包 | `e8637947af4913a9b4e98e5cd465b81c` | 按实测橙子包围盒裁 7 个差异最大的表情 → flood fill 去白底 + 边缘柔化 → 256×256 |
 
-> 其他：界面手绘星、胶带、雪花、文字贴纸等均为代码绘制，无外部素材；字体仍为字体视界商业字体（待授权/替换）。
+> 其他：界面手绘星、胶带、雪花、文字贴纸等均为代码绘制，无外部素材；字体已改为霞鹜文楷（LXGW WenKai，SIL OFL 1.1）子集化改名版 `PipWenKai-Regular/Medium.ttf`，授权全文见 `AndTime/AndTime/Resources/Fonts/OFL-LXGWWenKai.txt`；旧商业字体原件留存于本地 `.local_fonts_backup/`，不随 App 或公开仓库分发。
 
 ## 二、待补证据（上架前请补齐）
 

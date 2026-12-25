@@ -35,8 +35,8 @@
 	<string>用于把年度色卡保存到你的相册。只添加图片，不读取相册里的其他内容，全部在本机完成。</string>
 	<key>UIAppFonts</key>
 	<array>
-		<string>ZJYHX.ttf</string>
-		<string>Xionghaiziti.ttf</string>
+		<string>PipWenKai-Regular.ttf</string>
+		<string>PipWenKai-Medium.ttf</string>
 	</array>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
