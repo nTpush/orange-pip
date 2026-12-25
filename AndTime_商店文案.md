@@ -16,6 +16,7 @@
 | 英文名 | **Pip** |
 | 英文一句话 | Pip — a little offline notebook for days, decisions, and ten kilometers. |
 | 隐私政策 URL | `https://raw.githubusercontent.com/nTpush/orange-pip/main/privacy.html`（已公开可访问；启用 GitHub Pages 后可换成 `https://ntpush.github.io/orange-pip/privacy.html`） |
+| 版权署名（建议） | `© 2026 Orange Pip`（用笔名/品牌名替代法定姓名，避免出现在商品页版权栏） |
 
 > Pip = 橙籽（orange pip），对应「小橙」；「搭子」不硬译，留给安静陪伴的语气。
 > 中文上架仍用「小橙搭子」，英文名用于开发手记、英文商店页、仓库与角色署名，不动 App 内中文文案与代码。
