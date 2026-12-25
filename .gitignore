@@ -1,0 +1,24 @@
+# WorkBuddy internal notes
+.workbuddy/
+
+# Xcode user state & build output
+**/xcuserdata/
+*.xcuserstate
+*.xcbkptlist
+*.xcscmblueprint
+DerivedData/
+build/
+*.ipa
+
+# macOS
+.DS_Store
+
+# Local design / preview artifacts
+generated/
+font_preview.png
+
+# Private evidence originals (watermarked / third-party stock) — not for public repo
+asset_provenance/originals/
+
+# Commercial fonts (license pending; restore locally before building)
+AndTime/AndTime/Resources/Fonts/*.ttf

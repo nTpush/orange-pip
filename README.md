@@ -1,0 +1,39 @@
+# 小橙搭子 · Pip
+
+> **Pip — a little offline notebook for days, decisions, and ten kilometers.**
+> 一个人，零服务器、零账号，也能把一个念头做成能上架的作品。
+
+一个完全离线的 iOS 小 App：住着一只叫「小橙」的橙子，陪你过日子、一起决定、一起跑完 10 公里。
+
+- 零网络请求、零第三方 SDK、零账号与追踪
+- 21 个 Swift 文件 / 约 4,900 行代码 / 31 张本地图片 / 0 第三方依赖
+- 数据以 SwiftData 存在本机，可导出 JSON 备份，也可一键抹除
+
+## 仓库内容
+
+| 路径 | 说明 |
+|---|---|
+| `AndTime/` | Xcode 工程与全部源码、素材 |
+| `AndTime_独立开发手记.html` | 从旧 Vue 原型到可上架的完整制作手记（含真实数字与待办） |
+| `AndTime_可替换卡片素材清单.html` | 可按需换皮的素材清单 |
+| `AndTime_商店文案.md` | App Store 描述、截图文案、审核备注 |
+| `asset_provenance/` | 素材溯源台账模板（原件不公开） |
+| `verify_offline.sh` | 离线自检脚本 |
+
+## 本地构建
+
+用 Xcode 打开 `AndTime/AndTime.xcodeproj`，选择 iOS 模拟器直接 Build。
+
+> **字体说明**：`AndTime/AndTime/Resources/Fonts/` 下的两个字体文件（`ZJYHX.ttf`、`Xionghaiziti.ttf`）因授权待确认，未随公开仓库分发。本地构建前请把这两个文件放回该目录；或在 `Info.plist` 的 `UIAppFonts` 与 `Models/Theme.swift` 中换成你自己的字体。
+
+构建后可运行离线自检：
+
+```bash
+./verify_offline.sh
+```
+
+## 状态
+
+- 构建零警告，离线校验三项通过
+- 上架前仍待完成：字体授权或替换、部分表情素材授权确认、公开隐私政策页 URL、应用名称查重
+- 本仓库暂无开源许可证，代码与插画版权归作者所有

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小橙搭子 · 一个人也能把念头做成作品</title>
+<style>
+  :root{
+    --bg:#FBF7F1; --page:#F4EEE5; --surface:#FFFDF9; --subtle:#F3ECE2; --line:#EDE4D8;
+    --text:#2E2A26; --secondary:#8A8177; --hero:#3B322B; --heroText:#FFF9F0;
+    --coral:#DF8578; --apricot:#E0A56C; --moss:#7BA383; --sky:#74A4C0; --lavender:#A996CE;
+    --butter:#DFB96A;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--page);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:15px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:920px;margin:0 auto;padding:44px 24px 100px;}
+
+  header.hero{background:var(--hero);color:var(--heroText);border-radius:28px;padding:44px 42px 38px;
+    position:relative;overflow:hidden;box-shadow:0 20px 44px rgba(90,70,50,.18);}
+  header.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,rgba(223,133,120,.55),rgba(59,50,43,0) 70%);}
+  header.hero::before{content:"";position:absolute;right:36px;bottom:26px;width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 38% 32%,#FBB21B,#E88A17 70%,rgba(232,138,23,0) 72%);opacity:.9;}
+  .eyebrow{font-size:12px;letter-spacing:.18em;color:var(--apricot);font-weight:600;position:relative;z-index:1;}
+  header.hero h1{font-size:36px;line-height:1.35;margin:12px 0 12px;font-weight:700;letter-spacing:.01em;position:relative;z-index:1;max-width:660px;}
+  header.hero p{margin:0;color:rgba(255,249,240,.75);max-width:600px;font-size:14px;position:relative;z-index:1;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;position:relative;z-index:1;}
+  .chip{font-size:12px;padding:5px 12px;border-radius:999px;background:rgba(255,249,240,.10);
+    border:1px solid rgba(255,249,240,.16);color:rgba(255,249,240,.9);}
+  .chip b{color:#fff;font-weight:600;}
+
+  .lead{background:var(--surface);border-radius:22px;padding:28px 32px;margin-top:28px;
+    box-shadow:0 6px 20px rgba(107,84,60,.05);border-left:4px solid var(--coral);}
+  .lead p{margin:0;font-size:16px;line-height:1.95;}
+  .lead .sign{margin-top:14px;color:var(--secondary);font-size:13px;}
+
+  h2.sec{font-size:21px;margin:52px 0 6px;display:flex;align-items:center;gap:11px;letter-spacing:.01em;}
+  h2.sec .no{width:28px;height:28px;border-radius:10px;background:var(--coral);color:#fff;font-size:13px;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:700;flex:none;}
+  p.sec-sub{margin:0 0 18px;color:var(--secondary);font-size:13px;}
+  p{margin:0 0 14px;}
+  .card{background:var(--surface);border-radius:20px;padding:22px 26px;box-shadow:0 6px 20px rgba(107,84,60,.05);margin-bottom:14px;}
+  .card h3{margin:0 0 8px;font-size:16px;}
+  .card p:last-child{margin-bottom:0;}
+  .muted{color:var(--secondary);font-size:13px;}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 6px;}
+  .stat{background:var(--surface);border-radius:18px;padding:18px 16px;box-shadow:0 4px 16px rgba(107,84,60,.05);}
+  .stat .v{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.3;}
+  .stat .k{font-size:12px;color:var(--secondary);margin-top:4px;}
+  .stat .d{font-size:11px;color:var(--secondary);margin-top:6px;line-height:1.55;}
+
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;}
+  .rule{background:var(--surface);border-radius:18px;padding:18px 20px;box-shadow:0 4px 16px rgba(107,84,60,.05);}
+  .rule .t{font-size:14px;font-weight:700;color:var(--coral);}
+  .rule .d{font-size:13px;color:var(--secondary);margin-top:6px;line-height:1.7;}
+
+  .timeline{position:relative;padding-left:26px;margin-top:16px;}
+  .timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line);}
+  .step{position:relative;margin-bottom:18px;}
+  .step::before{content:"";position:absolute;left:-24px;top:8px;width:12px;height:12px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--coral);}
+  .step .h{font-weight:700;font-size:15px;}
+  .step .b{font-size:13px;color:var(--secondary);margin-top:3px;}
+
+  .quote{margin:28px 0 0;padding:34px 36px;border-radius:24px;background:var(--hero);color:var(--heroText);position:relative;overflow:hidden;}
+  .quote::after{content:"✦";position:absolute;right:34px;top:20px;color:var(--apricot);font-size:40px;opacity:.75;}
+  .quote .big{font-size:26px;line-height:1.55;font-weight:700;max-width:640px;}
+  .quote .small{margin-top:14px;font-size:13px;color:rgba(255,249,240,.68);}
+
+  a{color:#4C7E9C;text-decoration:none;border-bottom:1px solid rgba(76,126,156,.35);}
+  a:hover{border-bottom-color:#4C7E9C;}
+  .linkbox{background:var(--surface);border-radius:18px;padding:18px 22px;box-shadow:0 4px 16px rgba(107,84,60,.05);margin-top:12px;}
+  .linkbox b{display:block;font-size:14px;}
+  .linkbox span{font-size:13px;color:var(--secondary);}
+  .check li{margin-bottom:8px;font-size:13px;color:var(--secondary);}
+  .check li b{color:var(--text);}
+  @media(max-width:680px){.grid,.rules{grid-template-columns:repeat(2,1fr);}header.hero{padding:32px 26px;}header.hero h1{font-size:27px;}.wrap{padding:24px 16px 70px;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">独立开发手记 · 小橙搭子</div>
+  <h1>一个人，零服务器、零账号，<br>也能把一个念头做成能上架的作品。</h1>
+  <p>这不是教程，也不是宣言。它只是一个真实的小 App 从旧原型走到可交付形态的记录——用来证明「独立开发」这件事，没有想象中那么远。</p>
+  <div class="chips">
+    <span class="chip"><b>21</b> 个 Swift 文件</span>
+    <span class="chip"><b>4,886</b> 行代码</span>
+    <span class="chip"><b>0</b> 第三方依赖</span>
+    <span class="chip"><b>0</b> 网络请求</span>
+    <span class="chip">iOS 17+ · SwiftUI + SwiftData</span>
+  </div>
+</header>
+
+<div class="lead">
+  <p>这个 App 很小。四个页面，一个只认 10 公里的跑步模块，不登录、不联网、没有后端，也没有团队。它不打算改变谁的生活。</p>
+  <p>但它完整：从冷启动的第一屏，到示例数据的清理逻辑，到提醒、日历、相册、本地备份、隐私政策，到每一张图片的去水印与裁切，全部由一个人在一台电脑上收尾。</p>
+  <div class="sign">—— 写给所有「想自己做点什么，但总觉得太难」的人</div>
+</div>
+
+<h2 class="sec"><span class="no">01</span>起点：先承认它小</h2>
+<p class="sec-sub">不是从「做一个平台」开始，而是从「我想自己用」开始。</p>
+<div class="card">
+  <h3>最早的它，是一份旧的 Web 原型</h3>
+  <p>功能零散，视觉像模板，靠浏览器打开。后来决定把它重写成原生 iOS：不为了上架才做，而是想让它真正待在手机里，打开就用，关掉就走。</p>
+  <p>重写时没有加功能清单，反而先砍：砍掉账号、砍掉云同步、砍掉社交、砍掉一切需要服务器的念头。剩下的，才是我真的愿意每天打开的东西。</p>
+</div>
+
+<h2 class="sec"><span class="no">02</span>三条自己定的规矩</h2>
+<p class="sec-sub">约束比灵感更能决定一个独立作品的气质。</p>
+<div class="rules">
+  <div class="rule"><div class="t">一定不能联网</div><div class="d">ATS 全禁、零网络 API、零外链、零第三方 SDK。隐私合规负担几乎为零，也省掉了服务器成本与运维。</div></div>
+  <div class="rule"><div class="t">不登录、不收集</div><div class="d">没有账号体系，没有埋点，没有设备标识符。数据只以 SwiftData 存在本机，可导出 JSON 带走，也可一键抹除。</div></div>
+  <div class="rule"><div class="t">打开不能是空的</div><div class="d">首次启动自带示例内容；第一次真正创建时，只给一次「清空示例」的机会。既不冷清，也不让示例污染自己的记录。</div></div>
+</div>
+
+<h2 class="sec"><span class="no">03</span>做减法，反而找到了差异</h2>
+<p class="sec-sub">四个标签页连成一句话，跑步页只认一个距离。</p>
+<div class="card">
+  <h3>日子 · 安排 · 决定 · 奔跑</h3>
+  <p>首页叫「日子」，记已经发生的；「安排」写还没发生的；「决定」替你抽一个；「奔跑」动手去做。四个词连起来是一句话，对外只讲三句：<b>一起过日子，一起决定，一起跑步。</b>「安排」归进「过日子」里，不单独喊口号。</p>
+</div>
+<div class="card">
+  <h3>只服务 10 公里跑者</h3>
+  <p>市面上的跑步 App 面向所有人，面板越来越复杂。这里反过来：距离固定 10.0 km，只填时间，配速、PB、档位、目标进度、节奏方案、里程碑勋章全部本机算好。跑者不用学习，也不用抄公式。</p>
+  <p class="muted">一个人的作品不必比大厂做得全，但可以比大厂更「认准一件事」。</p>
+</div>
+
+<h2 class="sec"><span class="no">04</span>真实的工程数字</h2>
+<p class="sec-sub">不夸张，都是本机构建与校验跑出来的结果。</p>
+<div class="grid">
+  <div class="stat"><div class="v">21</div><div class="k">Swift 源文件</div><div class="d">13 个视图 / 3 个模型 / 4 个服务 / 1 个入口</div></div>
+  <div class="stat"><div class="v">4,886</div><div class="k">行代码</div><div class="d">构建零 Swift 警告</div></div>
+  <div class="stat"><div class="v">31</div><div class="k">张本地图片</div><div class="d">16 表情 / 4 tab / Hero / 彩屑 / 图标</div></div>
+  <div class="stat"><div class="v">0</div><div class="k">第三方依赖</div><div class="d">字体与素材全部内嵌离线</div></div>
+</div>
+<div class="card">
+  <h3>离线校验脚本</h3>
+  <p>写了一条 <b>verify_offline.sh</b>，每次改完都跑：扫描零网络 API、零外链、Info.plist 的 ATS 全禁。只要它不通过，就不算完成。这样「不联网」不是一句承诺，是一条可复验的断言。</p>
+  <p class="muted">用到的系统能力只有三项：本地通知、写入系统日历、仅添加照片到相册。全部在本机，均不读相册、不发网络请求。</p>
+</div>
+
+<h2 class="sec"><span class="no">05</span>视觉是怎么一点点长出来的</h2>
+<p class="sec-sub">不是一次设计定稿，是反复试、删、收敛的结果。</p>
+<div class="timeline">
+  <div class="step"><div class="h">先删掉多余的图标</div><div class="b">把装饰性的系统图标换成手绘四角星、橙子表情贴纸、标题首字贴纸；只保留加号、勾选、删除这类功能性图标。界面立刻不像模板了。</div></div>
+  <div class="step"><div class="h">定下严格的用色克制</div><div class="b">短标题不超过 10 字，单次最多两色，正文永远单色，晴蓝补色只占约 10%。暖米白 + 深棕 + 橙子，胶带和彩屑只点在最值得的地方。</div></div>
+  <div class="step"><div class="h">让小橙成为角色，而不是贴纸</div><div class="b">全 App 文案统一成「小橙陪你」的口吻：一起过日子、一起决定、一起跑步。权限、抹除数据这类严肃提示保持直白，不卖萌。</div></div>
+  <div class="step"><div class="h">最后加一点安静的氛围</div><div class="b">错落固定、原地轻轻闪动的淡多色小雪光，18 片，不拦点击；系统开了「减弱动态效果」就静止。不追着手指跑，也不抢内容的视线。</div></div>
+</div>
+
+<h2 class="sec"><span class="no">06</span>从「我自己用」到「可以换给你」</h2>
+<p class="sec-sub">当每块素材都有编号和尺寸，一个 App 就变成了一套可复用的模板。</p>
+<p>做到后来发现，最值钱的不是某一个功能，而是<b>可替换的结构</b>：卡片槽位、表情库、配色、口吻、专属模块，都是分开的。于是顺手整理了两份文档：</p>
+<div class="linkbox">
+  <b><a href="AndTime_可替换卡片素材清单.html">AndTime 可替换卡片素材清单.html</a></b>
+  <span>11 个素材槽位的尺寸、安全区、叠加文字、配色与 AI 提示词模板——换一套图，就是另一个人的 App。</span>
+</div>
+<div class="linkbox">
+  <b>asset_provenance/ 素材溯源台账</b>
+  <span>每张图片的原始带水印文件、MD5、去水印与裁切参数、待补的授权记录。做独立作品，版权和来源要从第一天就留痕。</span>
+</div>
+<p style="margin-top:16px;">引导页也据此写成方案 A：<b>App 本身完整可用，同时是一份可以按需重做的样例。</b>下载来的人不失望，想定制的人看得懂颗粒度。</p>
+
+<h2 class="sec"><span class="no">07</span>诚实地说：还没做完的事</h2>
+<p class="sec-sub">独立开发的真实样子，是知道自己还差哪几步。</p>
+<div class="card">
+  <ul class="check" style="margin:0;padding-left:18px;">
+    <li><b>字体商用授权</b>：内嵌的两款字体来自商业字库，上架前需购买授权或换成 OFL 开源字体（如霞鹜文楷、思源柔黑）。</li>
+    <li><b>表情原图授权</b>：9 个基础表情来自图库素材，需确认商用范围或用 AI 重绘；其余 AI 素材保留生成记录与平台条款截图。</li>
+    <li><b>公开隐私政策 URL</b>：App 内已有完整文本，还需一份可公开访问的静态页填进 App Store Connect。</li>
+    <li><b>名称查重与商标</b>：确认「小橙搭子」在商店和第 9 / 41 / 42 类没有冲突。</li>
+  </ul>
+</div>
+<p class="muted">把这些写在这里，是因为「一个人也能做」的前提，是「一个人也把麻烦事认下来」。</p>
+
+<div class="quote">
+  <div class="big">一个人，零服务器、零账号，<br>也能把一个念头做成能上架的作品。</div>
+  <div class="small">小橙搭子 · 一起过日子，一起决定，一起跑步。</div>
+</div>
+
+</div>
+</body>
+</html>

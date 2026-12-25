@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AndTime 可替换卡片素材清单</title>
+<style>
+  :root{
+    --bg:#FBF7F1; --page:#F4EEE5; --surface:#FFFDF9; --subtle:#F3ECE2; --line:#EDE4D8;
+    --text:#2E2A26; --secondary:#8A8177; --hero:#3B322B; --heroText:#FFF9F0;
+    --coral:#DF8578; --apricot:#E0A56C; --moss:#7BA383; --sky:#74A4C0; --lavender:#A996CE;
+    --butter:#DFB96A; --mist:#9A86B0; --teal:#6FA8A0; --rose:#CD92A2; --peach:#E8A88E; --sand:#C0A57F; --ink:#4E5D78;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--page); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px; line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px; margin:0 auto; padding:44px 24px 96px;}
+  header.hero{
+    background:var(--hero); color:var(--heroText); border-radius:28px; padding:36px 36px 32px;
+    position:relative; overflow:hidden; box-shadow:0 18px 40px rgba(90,70,50,.18);
+  }
+  header.hero::after{
+    content:""; position:absolute; right:-60px; top:-70px; width:260px; height:260px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, rgba(223,133,120,.55), rgba(59,50,43,0) 70%);
+  }
+  .eyebrow{font-size:12px; letter-spacing:.18em; color:var(--apricot); font-weight:600;}
+  header.hero h1{font-size:34px; margin:8px 0 8px; font-weight:700; letter-spacing:.02em;}
+  header.hero p{margin:0; color:rgba(255,249,240,.72); max-width:620px; font-size:14px;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; position:relative; z-index:1;}
+  .chip{
+    font-size:12px; padding:5px 12px; border-radius:999px; background:rgba(255,249,240,.10);
+    border:1px solid rgba(255,249,240,.16); color:rgba(255,249,240,.9);
+  }
+  .chip b{color:#fff; font-weight:600;}
+
+  h2.sec{font-size:20px; margin:46px 0 6px; display:flex; align-items:center; gap:10px;}
+  h2.sec .no{
+    width:26px; height:26px; border-radius:9px; background:var(--coral); color:#fff; font-size:13px;
+    display:inline-flex; align-items:center; justify-content:center; font-weight:700;
+  }
+  p.sec-sub{margin:0 0 16px; color:var(--secondary); font-size:13px;}
+
+  .notice{
+    background:var(--surface); border-radius:18px; padding:16px 20px; margin-top:22px;
+    border-left:4px solid var(--sky); box-shadow:0 4px 16px rgba(107,84,60,.05);
+  }
+  .notice b{color:var(--text);}
+  .notice span{color:var(--secondary);}
+
+  .rules{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px;}
+  .rule{background:var(--surface); border-radius:18px; padding:16px 16px 14px; box-shadow:0 4px 16px rgba(107,84,60,.05);}
+  .rule .k{font-size:11px; color:var(--secondary); letter-spacing:.08em;}
+  .rule .v{font-size:15px; font-weight:700; margin-top:2px;}
+  .rule .d{font-size:12px; color:var(--secondary); margin-top:4px; line-height:1.55;}
+
+  table{width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); border-radius:18px; overflow:hidden; box-shadow:0 4px 16px rgba(107,84,60,.05); font-size:13px;}
+  thead th{background:#F7F1E7; text-align:left; font-weight:600; color:var(--secondary); font-size:12px; padding:11px 12px; white-space:nowrap;}
+  tbody td{padding:10px 12px; border-top:1px solid var(--line); vertical-align:top;}
+  tbody tr td:first-child{font-weight:700; white-space:nowrap; color:var(--text);}
+  td .dim{white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .tag{display:inline-block; font-size:11px; padding:2px 8px; border-radius:999px; white-space:nowrap; line-height:1.6;}
+  .tag.alpha{background:rgba(116,164,192,.14); color:#4C7E9C;}
+  .tag.opaque{background:rgba(224,165,108,.16); color:#A06E38;}
+  .tag.done{background:rgba(123,163,131,.16); color:#54795C;}
+  .stars{color:var(--coral); letter-spacing:1px; white-space:nowrap;}
+
+  .slots{display:grid; gap:18px; margin-top:14px;}
+  .slot{
+    background:var(--surface); border-radius:24px; padding:22px 22px 20px;
+    box-shadow:0 6px 22px rgba(107,84,60,.06); border:1px solid rgba(237,228,216,.8);
+  }
+  .slot-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+  .num{
+    font-size:12px; font-weight:800; color:#fff; background:var(--hero); border-radius:8px;
+    width:32px; height:26px; display:inline-flex; align-items:center; justify-content:center; letter-spacing:.03em;
+  }
+  .num.coral{background:var(--coral);} .num.moss{background:var(--moss);} .num.sky{background:var(--sky);}
+  .slot-head h3{font-size:17px; margin:0; font-weight:700;}
+  .slot-head .where{font-size:12px; color:var(--secondary);}
+  .slot-head .spacer{flex:1;}
+  .slot-body{display:grid; grid-template-columns:280px 1fr; gap:22px; align-items:start;}
+
+  /* 示意卡 */
+  .mock{
+    position:relative; width:100%; border-radius:16px; overflow:hidden; display:block;
+    font-size:10px; line-height:1.35; color:var(--secondary);
+  }
+  .mock.hero{aspect-ratio:1080/780; background:var(--hero); color:var(--heroText); padding:12px;}
+  .mock.hero .dot{position:absolute; right:16px; top:12px; width:14px; height:14px; border-radius:50%; background:var(--coral); opacity:.85;}
+  .mock.hero .big{font-size:30px; font-weight:800; line-height:1; margin-top:20px;}
+  .mock.hero .unit{color:var(--apricot); font-size:11px; margin-left:4px;}
+  .mock.hero .title{font-size:12px; margin-top:5px;}
+  .mock.hero .date{position:absolute; left:12px; bottom:12px; color:rgba(255,249,240,.55);}
+  .mock.hero .exp{
+    position:absolute; right:14px; bottom:12px; width:40px; height:40px; border-radius:50%;
+    background:rgba(224,165,108,.22); border:1px dashed rgba(224,165,108,.75);
+    display:flex; align-items:center; justify-content:center; color:var(--apricot); font-size:9px;
+  }
+  .mock.hero .pin{color:rgba(255,249,240,.7);}
+  .safe{
+    position:absolute; border:1px dashed rgba(116,164,192,.85); border-radius:10px; pointer-events:none;
+  }
+  .safe span{
+    position:absolute; left:6px; top:4px; font-size:9px; color:#4C7E9C; background:rgba(255,253,249,.86);
+    padding:1px 6px; border-radius:6px; white-space:nowrap;
+  }
+  .mock.hero .safe{border-color:rgba(168,200,220,.7);}
+  .mock.hero .safe span{background:rgba(59,50,43,.85); color:#A8C8DC;}
+
+  .mock.card{aspect-ratio:720/520; background:var(--bg); padding:12px; border:1px solid var(--line);}
+  .mock.card .iconbox{width:28px; height:28px; border-radius:9px; background:rgba(169,150,206,.2); border:1px dashed rgba(169,150,206,.8);}
+  .mock.card .t1{position:absolute; left:12px; bottom:30px; font-size:12px; font-weight:700; color:var(--text);}
+  .mock.card .t2{position:absolute; left:12px; bottom:14px; font-size:9px; color:var(--secondary);}
+  .mock.card .tape{position:absolute; left:50%; top:5px; width:36px; height:8px; margin-left:-18px; border-radius:3px; background:rgba(223,133,120,.45); transform:rotate(-4deg);}
+
+  .mock.square{aspect-ratio:1/1; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .mock.square .art{
+    width:58%; aspect-ratio:1/1; border-radius:26px; border:1.5px dashed rgba(116,164,192,.8);
+    display:flex; align-items:center; justify-content:center; text-align:center; color:#4C7E9C;
+    background:rgba(116,164,192,.07); padding:8px;
+  }
+  .mock.square .tape{position:absolute; left:50%; top:22%; width:40px; height:9px; margin-left:-20px; border-radius:3px; background:rgba(223,133,120,.42); transform:rotate(-4deg);}
+
+  .mock.wide{aspect-ratio:1080/800; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .mock.wide .art{
+    width:36%; aspect-ratio:1/1; border-radius:50%; border:1.5px dashed rgba(116,164,192,.8);
+    display:flex; align-items:center; justify-content:center; text-align:center; color:#4C7E9C;
+    background:rgba(116,164,192,.07); padding:8px; margin-right:26%;
+  }
+  .mock.wide .mocktext{position:absolute; left:14px; bottom:22%; font-size:12px; font-weight:700; color:var(--text);}
+
+  .mock.sticker{aspect-ratio:1/1; background:repeating-conic-gradient(#F6F0E7 0% 25%, transparent 0% 50%) 50% / 16px 16px, var(--surface); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .mock.sticker .art{
+    width:64%; aspect-ratio:1/1; border-radius:50%; border:1.5px dashed rgba(224,165,108,.9);
+    display:flex; align-items:center; justify-content:center; text-align:center; color:#A06E38;
+    background:rgba(224,165,108,.10); padding:8px;
+  }
+  .mock.tapeM{aspect-ratio:4/1; background:repeating-conic-gradient(#F6F0E7 0% 25%, transparent 0% 50%) 50% / 14px 14px, var(--surface); border:1px solid var(--line); display:flex; align-items:center; justify-content:center;}
+  .mock.tapeM .strip{width:70%; height:38%; border-radius:4px; border:1.5px dashed rgba(223,133,120,.9); background:rgba(223,133,120,.18); display:flex; align-items:center; justify-content:center; color:#B0605A;}
+
+  .mock.icon{aspect-ratio:1/1; background:var(--bg); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; gap:10px;}
+  .mock.icon .i{width:34%; aspect-ratio:1/1; border-radius:24%; border:1.5px dashed rgba(123,163,131,.85); background:rgba(123,163,131,.10); display:flex; align-items:center; justify-content:center; color:#557A5D; text-align:center;}
+
+  .kv{display:grid; grid-template-columns:78px 1fr; gap:6px 12px; margin:0;}
+  .kv dt{color:var(--secondary); font-size:12px; padding-top:1px;}
+  .kv dd{margin:0; font-size:13px;}
+  .kv dd code, .mono{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; background:var(--subtle);
+    padding:1px 6px; border-radius:6px; color:#5C5146;
+  }
+  .overlay{margin-top:12px; background:var(--bg); border-radius:14px; padding:12px 14px;}
+  .overlay .lbl{font-size:11px; color:var(--secondary); letter-spacing:.06em; margin-bottom:6px;}
+  .overlay ul{margin:0; padding-left:16px; font-size:12.5px;}
+  .overlay li{margin:2px 0;}
+  .overlay .c{display:inline-block; width:8px; height:8px; border-radius:50%; margin:0 3px 0 2px; vertical-align:middle;}
+  .tip{margin-top:10px; font-size:12.5px; color:var(--secondary);}
+  .tip b{color:var(--text);}
+
+  .palette{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+  .sw{display:flex; align-items:center; gap:7px; background:var(--surface); padding:6px 11px 6px 7px; border-radius:999px; font-size:12px; box-shadow:0 2px 8px rgba(107,84,60,.05);}
+  .sw i{width:18px; height:18px; border-radius:50%; display:block; border:1px solid rgba(0,0,0,.06);}
+  .sw small{color:var(--secondary); font-family:ui-monospace,Menlo,monospace; font-size:10.5px;}
+
+  .expr-strip{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; background:var(--surface); padding:14px 16px; border-radius:18px; box-shadow:0 4px 16px rgba(107,84,60,.05);}
+  .expr-strip img{width:54px; height:54px; object-fit:contain;}
+  .expr-strip .txt{font-size:12px; color:var(--secondary); margin-left:6px;}
+
+  .prompt{
+    background:var(--hero); color:rgba(255,249,240,.88); border-radius:18px; padding:16px 18px; margin-top:12px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:12px; line-height:1.75; overflow-x:auto;
+  }
+  .prompt b{color:var(--apricot); font-weight:600;}
+
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .box{background:var(--surface); border-radius:20px; padding:18px 20px; box-shadow:0 4px 16px rgba(107,84,60,.05);}
+  .box h4{margin:0 0 8px; font-size:14px;}
+  .box ul{margin:0; padding-left:17px; font-size:13px;}
+  .box li{margin:4px 0;}
+  .box.no{border-left:4px solid var(--line);}
+  .box.yes{border-left:4px solid var(--moss);}
+
+  footer{margin-top:44px; text-align:center; color:var(--secondary); font-size:12px;}
+
+  @media (max-width:760px){
+    .rules{grid-template-columns:repeat(2,1fr);}
+    .slot-body{grid-template-columns:1fr;}
+    .slot-body .mock{max-width:320px;}
+    .two{grid-template-columns:1fr;}
+    header.hero h1{font-size:26px;}
+  }
+  @media print{
+    body{background:#fff;}
+    .slot,.box,.rule,table{box-shadow:none; break-inside:avoid;}
+    header.hero{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">ANDTIME · iOS 17+ · 完全离线</div>
+    <h1>可替换卡片素材清单</h1>
+    <p>照着编号准备图片发我，我来去底、缩放、接入、编译并跑离线校验。所有图片只作<strong>背景或插画</strong>，文字仍由 App 实时绘制，所以<strong>图片里请不要写任何文字</strong>。</p>
+    <div class="chips">
+      <span class="chip">基准机型 <b>iPhone 15/16 · 393pt 宽</b></span>
+      <span class="chip">内容区宽 <b>353pt（@3x ≈ 1059px）</b></span>
+      <span class="chip">顺序 <b>背景 → 引导 → 空状态 → 贴纸</b></span>
+      <span class="chip">App 图标 <b>已接入 ✓</b></span>
+    </div>
+  </header>
+
+  <div class="notice">
+    <b>一句话结论：</b><span>如果只想给少量图片，优先给 <b>B1–B4 引导页 4 张动作插画</b> 和 <b>A1 首页 Hero 卡背景</b>；这两处露脸最多、提升最明显。其余都属锦上添花，可以分批给。</span>
+  </div>
+
+  <h2 class="sec"><span class="no">1</span>交付规则（先看这四条）</h2>
+  <p class="sec-sub">不用记尺寸细节，下面每个位置都写了建议像素；只要比例一致、像素不小于建议值就行。</p>
+  <div class="rules">
+    <div class="rule">
+      <div class="k">格式</div>
+      <div class="v">PNG · sRGB</div>
+      <div class="d">插画/贴纸用<b>透明底 PNG</b>；整卡背景用<b>不透明满底图</b>（别带圆角，圆角由代码裁）。</div>
+    </div>
+    <div class="rule">
+      <div class="k">画面</div>
+      <div class="v">图里不写字</div>
+      <div class="d">标题、数字、日期、按钮全部由 App 叠加；背景里画了字会和实时文字打架。</div>
+    </div>
+    <div class="rule">
+      <div class="k">命名</div>
+      <div class="v">编号_英文名</div>
+      <div class="d">例如 <span class="mono">A1_hero_bg.png</span>、<span class="mono">B1_onboarding.png</span>，带编号我就知道放哪。</div>
+    </div>
+    <div class="rule">
+      <div class="k">发送</div>
+      <div class="v">对话直接发</div>
+      <div class="d">一次发几张都行；也可以放进 <span class="mono">素材/</span> 文件夹，我自己取。</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="no">2</span>速查表</h2>
+  <p class="sec-sub">★ 越多越值得先做。屏幕尺寸为 pt（1pt = @3x 的 3px），交付尺寸为建议像素。</p>
+  <table>
+    <thead>
+      <tr>
+        <th>编号</th><th>用在哪</th><th>屏幕显示</th><th>交付尺寸</th><th>底</th><th>现在是什么</th><th>推荐</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>A0</td><td>App 图标（桌面）</td><td class="dim">系统绘制</td><td class="dim">1024×1024</td>
+        <td><span class="tag opaque">不透明</span></td><td>AI 生成橙子笑脸，已接入</td><td><span class="tag done">已完成 · 可换</span></td>
+      </tr>
+      <tr>
+        <td>A1</td><td>首页 · 置顶倒计时 Hero 卡背景</td><td class="dim">353×约255</td><td class="dim">1080×780（约 1.38:1）</td>
+        <td><span class="tag opaque">不透明</span></td><td>深棕纯色 <span class="mono">#3B322B</span></td><td class="stars">★★★</td>
+      </tr>
+      <tr>
+        <td>B1–B4</td><td>引导页 4 页插图（记录/安排/决定/记录）</td><td class="dim">108×108</td><td class="dim">720×720（1:1）</td>
+        <td><span class="tag alpha">透明</span></td><td>108pt 里放 96pt 表情</td><td class="stars">★★★</td>
+      </tr>
+      <tr>
+        <td>A4</td><td>首页 · 空状态卡（无记录）</td><td class="dim">353×约263</td><td class="dim">600×600 插画 / 1080×800 整卡</td>
+        <td><span class="tag alpha">透明</span>或<span class="tag opaque">满底</span></td><td>76pt 期待表情方块</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>A2</td><td>首页 · 功能卡「时间胶囊」</td><td class="dim">170×124</td><td class="dim">720×520（约 1.38:1）</td>
+        <td><span class="tag opaque">不透明</span></td><td>白卡 + SF 信封图标</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>A3</td><td>首页 · 功能卡「年度色卡」</td><td class="dim">170×124</td><td class="dim">720×520（约 1.38:1）</td>
+        <td><span class="tag opaque">不透明</span></td><td>白卡 + SF 九宫格图标</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>C1</td><td>安排 · 空计划卡</td><td class="dim">353×约220</td><td class="dim">600×600 插画 / 1080×680 整卡</td>
+        <td><span class="tag alpha">透明</span>或<span class="tag opaque">满底</span></td><td>72pt 放空表情</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>C2</td><td>决定 · 抽取结果贴纸</td><td class="dim">76×76</td><td class="dim">512×512（1:1）</td>
+        <td><span class="tag alpha">透明</span></td><td>76pt 随机表情</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>D1</td><td>时间胶囊 · 封存卡插画</td><td class="dim">约130×130</td><td class="dim">600×600 插画 / 1080×800 整卡</td>
+        <td><span class="tag alpha">透明</span>或<span class="tag opaque">满底</span></td><td>锁图标 + 52pt 表情</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>F1</td><td>扩充橙子表情（新动作）</td><td class="dim">28–96</td><td class="dim">512×512（1:1）</td>
+        <td><span class="tag alpha">透明</span></td><td>已有 16 个纯表情</td><td class="stars">★★</td>
+      </tr>
+      <tr>
+        <td>E1</td><td>手绘小图标（替换 SF Symbols）</td><td class="dim">16–20</td><td class="dim">240×240（1:1）</td>
+        <td><span class="tag alpha">透明</span></td><td>40 款 SF Symbols</td><td class="stars">★</td>
+      </tr>
+      <tr>
+        <td>G1</td><td>手账胶带 / 彩屑装饰</td><td class="dim">46×11</td><td class="dim">360×90（4:1）</td>
+        <td><span class="tag alpha">透明</span></td><td>代码画的半透明色条</td><td class="stars">★</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec"><span class="no">3</span>逐个位置：尺寸 · 叠加文字 · 画面描述</h2>
+  <p class="sec-sub">虚线框表示安全区：插画主体尽量放在虚线区之外，文字区保持干净、低对比。</p>
+
+  <div class="slots">
+
+    <!-- A0 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">A0</span>
+        <h3>App 图标</h3>
+        <span class="where">桌面 / 设置 · 已接入</span>
+        <span class="spacer"></span>
+        <span class="tag done">已完成，可整张替换</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock sticker">
+          <div class="art">1024×1024<br>圆角由系统裁</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>交付尺寸</dt><dd><b>1024×1024 px</b>，方形、不透明、<b>不要 alpha 通道</b>、不要自己加圆角</dd>
+            <dt>格式</dt><dd>PNG（sRGB），不带文字、不带边框</dd>
+            <dt>画面</dt><dd>奶油底 + 橙子角色占 70–75% 居中；点缀 ≤2 种：晴蓝小圆点、暖杏四角星</dd>
+            <dt>已完成</dt><dd>AI 生成 2048 → 缩到 1024 并去底噪，已放入 <span class="mono">AppIcon.appiconset</span>，构建通过</dd>
+          </dl>
+          <div class="tip"><b>注意：</b>图标里别用极小字号或细线，缩到 60px 会糊。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">A1</span>
+        <h3>首页 · 置顶倒计时 Hero 卡背景</h3>
+        <span class="where">TimeView hero()</span>
+        <span class="spacer"></span>
+        <span class="stars">★★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock hero">
+          <div class="dot"></div>
+          <div class="pin">置顶</div>
+          <div class="big">365<span class="unit">天后</span></div>
+          <div class="title">一个重要日子</div>
+          <div class="date">2026年12月24日</div>
+          <div class="exp">表情 46pt</div>
+          <div class="safe" style="left:10px; top:30px; right:120px; bottom:92px;"><span>背景主体 / 插画区</span></div>
+          <div class="safe" style="right:10px; bottom:8px; width:48px; height:48px; border-radius:50%;"><span style="left:-70px; top:14px;">表情位</span></div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>宽 353pt × 高约 255pt，圆角 26pt，全宽、无外边距</dd>
+            <dt>交付尺寸</dt><dd><b>1080×780 px</b>（约 1.38:1），不透明满底 PNG/JPG，<b>不要画圆角</b></dd>
+            <dt>画面</dt><dd>深暖棕 / 夜色 / 星空 / 小夜灯一类安静背景，橙子可做小比例点缀（右上或右侧），整体明度偏低，保证白字清晰</dd>
+            <dt>不要放</dt><dd>左侧中部与左下角保持干净；右下角约 56pt 留给会变化的表情</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>左上：置顶 <span class="mono">12pt</span> 米白 70%</li>
+              <li>主数字：<b>365</b> <span class="mono">68pt 圆体</span><span class="c" style="background:#FFF9F0"></span>奶白，单位「天后 / 就是今天 / 天前」<span class="mono">17pt</span><span class="c" style="background:#E0A56C"></span>暖杏</li>
+              <li>事件标题 <span class="mono">23pt 圆体</span> 奶白；左下日期 <span class="mono">12pt</span> 米白 55%</li>
+              <li>右下：<span class="mono">46pt</span> 表情（随剩余天数自动切换）+ 两颗小圆点</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A2 / A3 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">A2</span>
+        <h3>首页 · 功能卡「时间胶囊」</h3>
+        <span class="where">TimeView featureCard()</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock card">
+          <div class="tape"></div>
+          <div class="iconbox"></div>
+          <div class="t1">时间胶囊</div>
+          <div class="t2">3 封待解锁</div>
+          <div class="safe" style="left:44%; top:30px; right:10px; bottom:36px;"><span>插画区</span></div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>170×124pt（两列并排，中间间距 12pt），圆角 24pt，顶部带胶带</dd>
+            <dt>交付尺寸</dt><dd><b>720×520 px</b>（约 1.38:1），不透明满底；或给 <b>360×360 透明插画</b> 放右下角</dd>
+            <dt>画面</dt><dd>信封 / 火漆 / 上锁的小宝箱 / 时间胶囊，配橙子探头；主色 珊瑚 + 薰衣草，奶油白底</dd>
+            <dt>留白</dt><dd>左上 40×40pt 是图标位（可保留 SF 图标或换 E1 手绘图标），左下两行文字区必须干净</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「时间胶囊」<span class="mono">17pt 圆体</span> 暖棕</li>
+              <li>「N 封待解锁」<span class="mono">11pt</span> 次要灰（数字实时变化）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">A3</span>
+        <h3>首页 · 功能卡「年度色卡」</h3>
+        <span class="where">TimeView featureCard()</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock card">
+          <div class="tape" style="background:rgba(116,164,192,.5);"></div>
+          <div class="iconbox" style="background:rgba(123,163,131,.2); border-color:rgba(123,163,131,.8);"></div>
+          <div class="t1">年度色卡</div>
+          <div class="t2">已记录 12 天</div>
+          <div class="safe" style="left:44%; top:30px; right:10px; bottom:36px;"><span>插画区</span></div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>与 A2 完全同尺寸，两张卡并排，风格必须成对</dd>
+            <dt>交付尺寸</dt><dd><b>720×520 px</b>，不透明满底；或 <b>360×360 透明插画</b></dd>
+            <dt>画面</dt><dd>365 格小色块拼成的色卡 / 一本摊开的手账 / 橙子拿画笔点格子；主色 苔绿 + 晴蓝</dd>
+            <dt>成对规则</dt><dd>A2 用暖（珊瑚）胶带，A3 用冷（晴蓝）胶带，底色都贴近 <span class="mono">#FFFDF9</span></dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「年度色卡」<span class="mono">17pt 圆体</span></li>
+              <li>「已记录 N 天」<span class="mono">11pt</span> 次要灰</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B1-B4 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num sky">B1–B4</span>
+        <h3>引导页 4 张动作插画</h3>
+        <span class="where">OnboardingView pageView()</span>
+        <span class="spacer"></span>
+        <span class="stars">★★★ 最推荐</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock square">
+          <div class="tape"></div>
+          <div class="art">1:1 透明插画<br>角色在做事</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>108×108pt 圆角方框（圆角 30pt，底为 12% 主题色，顶部有胶带）</dd>
+            <dt>交付尺寸</dt><dd><b>720×720 px 透明 PNG</b>（主体居中，四周留 8% 边距，圆角由代码裁）</dd>
+            <dt>画面</dt><dd>让橙子真的“在做事”，而不是只有脸：<b>① 记录日子</b>＝抱着日历/贴星星；<b>② 每日计划</b>＝举着清单打勾；<b>③ 做决定</b>＝面前两个想法纠结、旁有骰子；<b>④ 查看记录</b>＝捧着相册/时间胶囊/小色卡</dd>
+            <dt>配色</dt><dd>依次呼应主题色：珊瑚、苔绿、暖杏、薰衣草；点缀可加晴蓝</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字（图片里不要写）</div>
+            <ul>
+              <li>标题 <span class="mono">32pt 圆体</span>（后两字点主题色）+ 说明 <span class="mono">15pt 系统</span></li>
+              <li><b>1</b> 记录重要<b>日子</b> · 添加日期，自动计算倒计时与累计天数，也可同步到系统日历。</li>
+              <li><b>2</b> 安排每日<b>计划</b> · 建立计划区间，按天勾选任务，查看坚持与完成天数。</li>
+              <li><b>3</b> 快速做<b>决定</b> · 写下选项，随机抽取结果，并保留历史记录。</li>
+              <li><b>4</b> 查看你的<b>记录</b> · 时间胶囊、年度色卡与跑步趋势，全部只保存在本机。</li>
+              <li>第 1 页上方另有「嗨，欢迎来时光陪伴」<span class="mono">24pt 涂鸦体</span> 珊瑚色</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A4 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">A4</span>
+        <h3>首页 · 空状态卡（还没有记录）</h3>
+        <span class="where">TimeView emptyHome</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock wide">
+          <div class="mocktext">还没有记录</div>
+          <div class="art">透明插画<br>600×600</div>
+          <div class="safe" style="left:10px; top:12px; width:52%; bottom:12px;"><span>文字区保持干净</span></div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>整卡 353×约263pt，圆角 24pt，白卡 + 珊瑚胶带；内容左对齐</dd>
+            <dt>交付尺寸</dt><dd>方案①：<b>600×600 透明插画</b>，替换 76pt 表情方块（等比缩到 76×76）；<br>方案②：<b>1080×800 整卡背景</b>，左侧 55% 留白放字，右下角放插画</dd>
+            <dt>画面</dt><dd>橙子抱着空日历/期待地看向远处/拿笔准备写，温柔不打鸡血</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「还没有记录」<span class="mono">24pt 圆体</span></li>
+              <li>「添加日期，自动计算倒计时与累计天数。」<span class="mono">13pt</span> 次要灰</li>
+              <li>按钮「添加第一个日子」<span class="mono">15pt 圆体</span> 白字深棕胶囊</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num moss">C1</span>
+        <h3>安排 · 空计划卡</h3>
+        <span class="where">PlanView emptyPlanCard</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock wide">
+          <div class="mocktext" style="left:50%; transform:translateX(-50%); bottom:14%;">还没有开始一项计划</div>
+          <div class="art" style="margin-right:0; margin-bottom:12%;">透明插画<br>600×600</div>
+          <div class="safe" style="left:14%; top:12px; right:14%; height:34px;"><span>顶部留白 · 文字与按钮居中</span></div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>整卡 353×约220pt，白卡圆角 24pt，内容居中</dd>
+            <dt>交付尺寸</dt><dd><b>600×600 透明插画</b>（居中显示约 130pt）或 <b>1080×680 整卡背景</b></dd>
+            <dt>画面</dt><dd>橙子摊开空白计划本 / 举着写了一点点的日历 / 把第一颗图钉按进日历</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「还没有开始一项计划」<span class="mono">19pt 圆体</span></li>
+              <li>按钮「新建计划」苔绿胶囊</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C2 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num moss">C2</span>
+        <h3>决定 · 抽取结果贴纸</h3>
+        <span class="where">DecideView result card</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock sticker">
+          <div class="art">1:1 透明贴纸<br>撒花 / 庆祝</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>353×约230pt 结果卡（白卡圆角 24pt），贴纸位 76pt 居中</dd>
+            <dt>交付尺寸</dt><dd><b>512×512 透明 PNG</b>（撒花庆祝小橙）；想连卡底一起换可给 <b>1080×700 整卡背景</b></dd>
+            <dt>画面</dt><dd>橙子举彩带/撒纸屑/星星眼庆祝，上方可加 2–3 条飘带；暖杏 + 珊瑚 + 少量晴蓝</dd>
+            <dt>说明</dt><dd>抽奖过程里仍会用现有的 16 个表情做滚动，所以贴纸只需「庆祝」这一种</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「抽到啦～」<span class="mono">17pt 涂鸦体</span>（暖杏 + 晴蓝波浪号）</li>
+              <li>抽到的结果 <span class="mono">32pt 圆体</span> 珊瑚色</li>
+              <li>决定主题 <span class="mono">12pt</span> 次要灰</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num sky">D1</span>
+        <h3>时间胶囊 · 封存卡插画</h3>
+        <span class="where">CapsuleDetailView（未解锁）</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock square">
+          <div class="art">600×600 透明<br>上锁的胶囊 / 信封</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>整卡 353×约260pt，内容居中：插画区约 130×130pt</dd>
+            <dt>交付尺寸</dt><dd><b>600×600 透明插画</b>（替换锁图标 + 52pt 表情）或 <b>1080×800 整卡背景</b></dd>
+            <dt>画面</dt><dd>小橙子抱着上锁的信封/玻璃瓶/小保险箱，旁边飘一点星光；主色 雾紫 + 暖杏</dd>
+          </dl>
+          <div class="overlay">
+            <div class="lbl">App 会叠加的文字</div>
+            <ul>
+              <li>「还有 N 天」<span class="mono">30pt 圆体</span> 雾紫</li>
+              <li>「内容已封存，到期后可查看」<span class="mono">13pt</span> 次要灰</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num moss">F1</span>
+        <h3>扩充橙子表情（动作向）</h3>
+        <span class="where">ExpressionView · 全局 16 处</span>
+        <span class="spacer"></span>
+        <span class="stars">★★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock square">
+          <div class="art">512×512 透明<br>橙子 + 动作/道具</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>28 / 32 / 34 / 46 / 52 / 72 / 76 / 96pt 等多处</dd>
+            <dt>交付尺寸</dt><dd><b>512×512 透明 PNG</b>，主体占 80–85%，四周透明；或者像上次那样给一张白底排开的方图，我来切</dd>
+            <dt>命名</dt><dd>英文小写：<span class="mono">expr_sleep / expr_run / expr_wish / expr_cheer / expr_heart / expr_think / expr_party / expr_music</span></dd>
+            <dt>建议动作</dt><dd>睡觉（闭眼 + Zzz）、跑步（流汗 + 跑鞋）、许愿（合十 + 星星）、加油（握拳）、比心、发呆（问号）、撒花庆祝、戴耳机</dd>
+            <dt>现有素材</dt><dd>16 个（9 旧 + 7 新），都在 <span class="mono">Assets.xcassets/Expressions/</span>，可直接当参考图</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- E1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num sky">E1</span>
+        <h3>手绘小图标（替换 SF Symbols）</h3>
+        <span class="where">事件图标 · 胶囊 · 功能卡</span>
+        <span class="spacer"></span>
+        <span class="stars">★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock icon">
+          <div class="i">240×240<br>透明</div>
+          <div class="i" style="border-color:rgba(223,133,120,.85); background:rgba(223,133,120,.10); color:#B0605A;">同系列<br>同作者</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>16–20pt（事件图标 16pt、功能卡 19pt），分别放在 36 / 40pt 的圆角色块里</dd>
+            <dt>交付尺寸</dt><dd><b>240×240 透明 PNG</b>，圆头粗描边 + 暖色填充，整套同一个作者/同一套</dd>
+            <dt>先给这 12 个</dt><dd>日历、时钟、爱心、蛋糕、礼物、星星、信封、骰子、跑鞋、咖啡、小花、云朵</dd>
+            <dt>替换范围</dt><dd>只换「事件图标目录」里的 40 个（heart / cake / gift / star / sun / moon / plane / car / house / book / camera / music / coffee / leaf / pet / run / bell…），Tab 栏 4 个系统图标保持 SF Symbols 不动</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- G1 -->
+    <div class="slot">
+      <div class="slot-head">
+        <span class="num coral">G1</span>
+        <h3>手账胶带 / 彩屑装饰</h3>
+        <span class="where">StickerTape · 卡片与插图顶部</span>
+        <span class="spacer"></span>
+        <span class="stars">★</span>
+      </div>
+      <div class="slot-body">
+        <div class="mock tapeM">
+          <div class="strip">360×90 透明 PNG</div>
+        </div>
+        <div>
+          <dl class="kv">
+            <dt>屏幕显示</dt><dd>46×11pt，压在卡片/插图顶边，旋转 -4°</dd>
+            <dt>交付尺寸</dt><dd><b>360×90 px</b>（4:1）透明 PNG：和纸胶带条、格纹胶带、撕边胶带；珊瑚 / 晴蓝 / 暖杏 / 苔绿各一条</dd>
+            <dt>可选</dt><dd>彩屑、小星星、波浪分隔线 <b>240×240</b> 透明 PNG，用于盖章/撒花动效</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2 class="sec"><span class="no">4</span>画风基准：角色 · 色板 · 参考图</h2>
+  <p class="sec-sub">无论找图还是 AI 生成，都按这套来，才和现有 16 个表情混得进去。</p>
+  <div class="expr-strip">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_star.imageset/expr_star.png" alt="">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_wink.imageset/expr_wink.png" alt="">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_joytears.imageset/expr_joytears.png" alt="">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_confused.imageset/expr_confused.png" alt="">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_surprised.imageset/expr_surprised.png" alt="">
+    <img src="AndTime/AndTime/Assets.xcassets/Expressions/expr_shy.imageset/expr_shy.png" alt="">
+    <span class="txt">现有 16 个表情（参考图就在 <span class="mono">Assets.xcassets/Expressions/</span>）</span>
+  </div>
+
+  <div class="two" style="margin-top:16px;">
+    <div class="box">
+      <h4>角色特征（必须保持）</h4>
+      <ul>
+        <li>正圆橙子身体 + 头顶 <b>两片小绿叶</b>（左右各一）</li>
+        <li>两团<b>深橙圆腮红</b>、弯眉、深棕线条五官</li>
+        <li><b>扁平矢量、无描边、无渐变、无投影</b>（或极淡）</li>
+        <li>加动作/道具时，身体比例不变，道具用同套扁平语言</li>
+        <li>单个形象里最多再加 1–2 个点缀（小星星/云朵/彩带）</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>色板（App 实际用色）</h4>
+      <div class="palette">
+        <span class="sw"><i style="background:#FBF7F1"></i>奶油底 <small>#FBF7F1</small></span>
+        <span class="sw"><i style="background:#FFFDF9"></i>卡片 <small>#FFFDF9</small></span>
+        <span class="sw"><i style="background:#3B322B"></i>深暖棕 <small>#3B322B</small></span>
+        <span class="sw"><i style="background:#DF8578"></i>珊瑚 <small>#DF8578</small></span>
+        <span class="sw"><i style="background:#E0A56C"></i>暖杏 <small>#E0A56C</small></span>
+        <span class="sw"><i style="background:#DFB96A"></i>奶油黄 <small>#DFB96A</small></span>
+        <span class="sw"><i style="background:#7BA383"></i>苔绿 <small>#7BA383</small></span>
+        <span class="sw"><i style="background:#74A4C0"></i>晴蓝（补色） <small>#74A4C0</small></span>
+        <span class="sw"><i style="background:#A996CE"></i>薰衣草 <small>#A996CE</small></span>
+        <span class="sw"><i style="background:#9A86B0"></i>雾紫 <small>#9A86B0</small></span>
+        <span class="sw"><i style="background:#6FA8A0"></i>青瓷 <small>#6FA8A0</small></span>
+        <span class="sw"><i style="background:#E8A88E"></i>蜜桃 <small>#E8A88E</small></span>
+      </div>
+      <div class="tip"><b>比例：</b>暖色（橙/珊瑚/杏）约 85%，冷色（晴蓝）约 10%，中性 5%。冷色只做点缀，别做主色。</div>
+    </div>
+  </div>
+
+  <h4 style="margin:26px 0 2px; font-size:14px;">AI 生图提示词模板（可直接抄）</h4>
+  <p class="sec-sub">把现有 <span class="mono">expr_star.png</span> 当参考图一起喂给模型，角色一致性最好。</p>
+  <div class="prompt">
+    <b>Base（所有图通用的开头）</b><br>
+    Keep the same orange fruit character as image 1: round flat orange body, two small green leaves on top, two darker orange blush cheeks, simple dark-brown facial features, flat vector style, no outline, no gradient. Warm cream background (#FBF7F1), accents in coral (#DF8578), apricot (#E0A56C) and a small touch of sky blue (#74A4C0). Clean minimal kawaii sticker illustration, soft rounded shapes, centered with generous margin, high resolution, no text, no watermark.<br><br>
+    <b>场景替换（接在 Base 后面）</b><br>
+    · B1 记录：… the character hugging a small calendar and sticking a star on it<br>
+    · B2 安排：… the character holding a checklist and ticking a box with a tiny pencil<br>
+    · B3 决定：… the character looking confused between two thought bubbles, a small dice beside it<br>
+    · B4 记录：… the character holding an open photo album with a small color card and a capsule<br>
+    · C2 庆祝：… the character tossing confetti and streamers, cheering with star eyes<br>
+    · D1 胶囊：… the character hugging a locked envelope with a tiny padlock, a few sparkles around
+  </div>
+
+  <h2 class="sec"><span class="no">5</span>哪些不建议换成图片</h2>
+  <p class="sec-sub">这些卡片是数据驱动的，换成静态图会失去实时性或导出效果，建议保持现状。</p>
+  <div class="two">
+    <div class="box no">
+      <h4>保持代码绘制</h4>
+      <ul>
+        <li><b>年度色卡 365 格</b>：随记录实时变色，还要导出高清长图</li>
+        <li><b>奔跑用时趋势图</b>：Swift Charts 折线，随记录变化</li>
+        <li><b>概览三格 / 奔跑三格统计</b>：数字实时变化</li>
+        <li><b>事件列表行、历史记录行</b>：太密，贴图会吵</li>
+        <li><b>设置页与各种表单</b>：工具型界面，保持干净</li>
+        <li><b>Tab 栏 4 个图标</b>：系统组件，不替换</li>
+      </ul>
+    </div>
+    <div class="box yes">
+      <h4>换成图片收益最大</h4>
+      <ul>
+        <li><b>B1–B4 引导页</b>：第一眼印象，4 张成套最值</li>
+        <li><b>A1 首页 Hero 卡</b>：每天打开都会看到</li>
+        <li><b>A4 / C1 / D1 空状态与封存卡</b>：新用户必经之路</li>
+        <li><b>F1 新动作表情</b>：铺到首页、标题旁、结果页</li>
+        <li><b>A2 / A3 功能卡</b>：成对出现，一起换效果才整齐</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec"><span class="no">6</span>发我之后我会做什么</h2>
+  <div class="notice" style="border-left-color:var(--coral);">
+    <span>
+      ① 判断能不能用（是否统一、是否有授权风险）→ ② 自动去白底 / 裁切 / 缩放到 1x 素材 → ③ 放进 <span class="mono">Assets.xcassets</span> 并命名 → ④ 改对应 SwiftUI 视图接入，保留全部动态文字 → ⑤ <span class="mono">xcodebuild</span> 零警告 + <span class="mono">verify_offline.sh</span> 离线校验通过。全程不联网、不新增第三方依赖。
+    </span>
+  </div>
+  <div class="notice" style="border-left-color:var(--apricot);">
+    <b>授权提醒：</b><span>自己找的图请尽量用「明确可商用 / CC0 / 同一作者」的素材，保存授权页截图；AI 生成图确认所用工具的商用条款。目前橙子表情原图与两款字体（拯救银河系 / 熊孩子体）上架前也需要统一确认授权。</span>
+  </div>
+
+  <footer>AndTime · 时光陪伴 —— 可替换素材清单 · 完全离线内嵌 · 2026-12-24</footer>
+</div>
+</body>
+</html>
