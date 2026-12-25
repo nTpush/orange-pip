@@ -378,8 +378,14 @@ private struct AddTaskView: View {
     @Environment(\.dismiss) private var dismiss
     let day: PlanDay?
     @State private var name = ""
-    @State private var timeText = ""
+    @State private var hasTime = false
+    @State private var hour = 8
+    @State private var minute = 0
     @State private var icon = "checkmark.circle"
+
+    private var timeText: String {
+        hasTime ? String(format: "%02d:%02d", hour, minute) : ""
+    }
 
     private let taskIcons: [(String, String)] =
         [("checkmark.circle", "moss"), ("figure.walk", "teal")] + Array(iconCatalog.prefix(18))
@@ -389,7 +395,37 @@ private struct AddTaskView: View {
             Form {
                 Section("当天安排") {
                     TextField("想一起做点什么", text: $name)
-                    TextField("时间，如 08:00（可选）", text: $timeText)
+                    Toggle("设置时间", isOn: $hasTime)
+                    if hasTime {
+                        HStack(spacing: 8) {
+                            Picker("小时", selection: $hour) {
+                                ForEach(0..<24, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                            }
+                            .pickerStyle(.wheel)
+                            .labelsHidden()
+                            .frame(width: 84, height: 108)
+                            .clipped()
+
+                            Text(":")
+                                .font(.system(size: 20, weight: .semibold))
+                                .foregroundStyle(Palette.secondary)
+
+                            Picker("分钟", selection: $minute) {
+                                ForEach(0..<60, id: \.self) { Text(String(format: "%02d", $0)).tag($0) }
+                            }
+                            .pickerStyle(.wheel)
+                            .labelsHidden()
+                            .frame(width: 84, height: 108)
+                            .clipped()
+
+                            Spacer()
+                            Text(timeText)
+                                .font(.system(size: 20, weight: .medium))
+                                .monospacedDigit()
+                                .foregroundStyle(Palette.text)
+                        }
+                        .padding(.vertical, 4)
+                    }
                 }
                 Section("图标") {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 5), spacing: 10) {
