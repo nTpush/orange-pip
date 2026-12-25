@@ -12,6 +12,7 @@ struct DecideView: View {
     @State private var isRolling = false
     @State private var rollingText = ""
     @State private var rollingExpression: Expression = .blank
+    @State private var toastMessage = ""
     @FocusState private var focusedField: Field?
 
     private enum Field: Hashable {
@@ -78,6 +79,8 @@ struct DecideView: View {
                         .background(Palette.surface)
                         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                         .focused($focusedField, equals: .title)
+                        .submitLabel(.next)
+                        .onSubmit { focusedField = .options }
                     TextEditor(text: $optionsText)
                         .font(.system(size: 15))
                         .frame(minHeight: 150)
@@ -153,7 +156,7 @@ struct DecideView: View {
                         .foregroundStyle(.white)
                         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                 }
-                .disabled(optionList.count <= 1 || isRolling)
+                .disabled(isRolling)
                 .buttonStyle(.plain)
 
                 if !history.isEmpty {
@@ -186,6 +189,7 @@ struct DecideView: View {
         }
         .background(Palette.background.ignoresSafeArea())
         .scrollDismissesKeyboard(.immediately)
+        .toast(toastMessage)
         .navigationTitle("决定")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -202,7 +206,16 @@ struct DecideView: View {
 
     private func roll() {
         let options = optionList
-        guard options.count > 1, !isRolling else { return }
+        guard !isRolling else { return }
+        guard options.count > 1 else {
+            Haptics.warning()
+            toastMessage = "至少写两个选项，小橙才好抽哦"
+            Task {
+                try? await Task.sleep(nanoseconds: 1_600_000_000)
+                if toastMessage == "至少写两个选项，小橙才好抽哦" { toastMessage = "" }
+            }
+            return
+        }
         focusedField = nil
         isRolling = true
         Haptics.medium()

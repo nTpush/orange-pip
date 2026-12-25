@@ -338,37 +338,63 @@ private struct NewPlanView: View {
     @State private var title = ""
     @State private var startDate = DateKit.dayStart(Date())
     @State private var endDate = DateKit.addDays(13)
+    @State private var isCreating = false
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("计划") {
                     TextField("给这个计划起个名字", text: $title)
+                        .submitLabel(.done)
+                        .onSubmit { Keyboard.dismiss() }
                     DatePicker("开始日期", selection: $startDate, displayedComponents: .date)
                     DatePicker("结束日期", selection: $endDate, displayedComponents: .date)
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("新建安排")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isCreating)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                KeyboardDoneToolbar()
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .disabled(isCreating)
+                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("创建") {
-                        let start = min(startDate, endDate)
-                        let end = max(startDate, endDate)
-                        let plan = Plan(title: title.trimmingCharacters(in: .whitespaces).isEmpty ? "我的安排" : title,
-                                        startDate: start, endDate: end)
-                        context.insert(plan)
-                        let count = DateKit.daysBetween(start, end)
-                        for i in 0...count {
-                            context.insert(PlanDay(planID: plan.id, date: DateKit.addDays(i, to: start)))
+                    Button { create() } label: {
+                        if isCreating {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                Text("创建中")
+                            }
+                        } else {
+                            Text("创建")
                         }
-                        try? context.save()
-                        Haptics.success()
-                        dismiss()
                     }
                 }
             }
+        }
+    }
+
+    private func create() {
+        Keyboard.dismiss()
+        isCreating = true
+        let clean = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        Task {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            let start = min(startDate, endDate)
+            let end = max(startDate, endDate)
+            let plan = Plan(title: clean.isEmpty ? "我的安排" : clean,
+                            startDate: start, endDate: end)
+            context.insert(plan)
+            let count = DateKit.daysBetween(start, end)
+            for i in 0...count {
+                context.insert(PlanDay(planID: plan.id, date: DateKit.addDays(i, to: start)))
+            }
+            try? context.save()
+            Haptics.success()
+            dismiss()
         }
     }
 }
@@ -382,6 +408,8 @@ private struct AddTaskView: View {
     @State private var hour = 8
     @State private var minute = 0
     @State private var icon = "checkmark.circle"
+    @State private var isAdding = false
+    @State private var toastMessage = ""
 
     private var timeText: String {
         hasTime ? String(format: "%02d:%02d", hour, minute) : ""
@@ -395,6 +423,8 @@ private struct AddTaskView: View {
             Form {
                 Section("当天安排") {
                     TextField("想一起做点什么", text: $name)
+                        .submitLabel(.done)
+                        .onSubmit { Keyboard.dismiss() }
                     Toggle("设置时间", isOn: $hasTime)
                     if hasTime {
                         HStack(spacing: 8) {
@@ -446,22 +476,54 @@ private struct AddTaskView: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("添加安排")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isAdding)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                KeyboardDoneToolbar()
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .disabled(isAdding)
+                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("添加") {
-                        guard let day, !name.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-                        context.insert(DayTask(dayID: day.id, name: name.trimmingCharacters(in: .whitespaces),
-                                               timeText: timeText, icon: icon))
-                        try? context.save()
-                        Haptics.success()
-                        dismiss()
+                    Button { add() } label: {
+                        if isAdding {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                Text("添加中")
+                            }
+                        } else {
+                            Text("添加")
+                        }
                     }
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+            .toast(toastMessage)
+        }
+    }
+
+    private func add() {
+        let clean = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let day else { return }
+        guard !clean.isEmpty else { return remind("先写点想做的事吧") }
+        Keyboard.dismiss()
+        isAdding = true
+        Task {
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            context.insert(DayTask(dayID: day.id, name: clean, timeText: timeText, icon: icon))
+            try? context.save()
+            Haptics.success()
+            dismiss()
+        }
+    }
+
+    private func remind(_ message: String) {
+        Haptics.warning()
+        toastMessage = message
+        Task {
+            try? await Task.sleep(nanoseconds: 1_600_000_000)
+            if toastMessage == message { toastMessage = "" }
         }
     }
 }

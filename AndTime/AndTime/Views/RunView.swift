@@ -858,6 +858,7 @@ private struct RunEditSheet: View {
     @State private var minutes = 3
     @State private var seconds = 20
     @State private var note = ""
+    @State private var isSaving = false
 
     init(record: RunRecord?, bestSeconds: Int?, goalSeconds: Int,
          onSaved: @escaping (RunRecord, Bool) -> Void) {
@@ -942,6 +943,8 @@ private struct RunEditSheet: View {
                             .foregroundStyle(Palette.secondary)
                     }
                     TextField("备注（可选）", text: $note)
+                        .submitLabel(.done)
+                        .onSubmit { Keyboard.dismiss() }
                 }
 
                 if record != nil {
@@ -953,12 +956,27 @@ private struct RunEditSheet: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(record == nil ? "记一次 10K" : "改这次成绩")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isSaving)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                KeyboardDoneToolbar()
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .disabled(isSaving)
+                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") { save() }
+                    Button { save() } label: {
+                        if isSaving {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                Text("保存中")
+                            }
+                        } else {
+                            Text("保存")
+                        }
+                    }
                 }
             }
         }
@@ -972,24 +990,31 @@ private struct RunEditSheet: View {
     }
 
     private func save() {
+        guard !isSaving else { return }
+        Keyboard.dismiss()
+        isSaving = true
         let old = record?.durationSeconds
         let isPB = total < (bestSeconds ?? Int.max) && (old == nil || total < (old ?? Int.max))
-        let saved: RunRecord
-        if let r = record {
-            r.date = date
-            r.durationSeconds = total
-            if RunKit.isTenK(r) { r.distanceKm = 10.0 }
-            r.note = note
-            saved = r
-        } else {
-            let new = RunRecord(date: date, durationSeconds: total, distanceKm: 10.0, note: note)
-            context.insert(new)
-            saved = new
+        Task {
+            // 短暂停留，让「保存」按钮的转圈与键盘收起动画走完
+            try? await Task.sleep(nanoseconds: 450_000_000)
+            let saved: RunRecord
+            if let r = record {
+                r.date = date
+                r.durationSeconds = total
+                if RunKit.isTenK(r) { r.distanceKm = 10.0 }
+                r.note = note
+                saved = r
+            } else {
+                let new = RunRecord(date: date, durationSeconds: total, distanceKm: 10.0, note: note)
+                context.insert(new)
+                saved = new
+            }
+            try? context.save()
+            onSaved(saved, isPB)
+            Haptics.success()
+            dismiss()
         }
-        try? context.save()
-        onSaved(saved, isPB)
-        Haptics.success()
-        dismiss()
     }
 }
 

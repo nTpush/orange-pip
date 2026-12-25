@@ -114,36 +114,88 @@ private struct CapsuleComposeView: View {
     @State private var title = ""
     @State private var bodyText = ""
     @State private var unlockDate = Calendar.current.date(byAdding: .year, value: 1, to: Date()) ?? Date()
+    @State private var isSealing = false
+    @State private var toastMessage = ""
+    @FocusState private var focused: Field?
+
+    private enum Field: Hashable { case title, body }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section("这封信") {
                     TextField("标题", text: $title)
+                        .focused($focused, equals: .title)
+                        .submitLabel(.next)
+                        .onSubmit { focused = .body }
                     DatePicker("解锁日期", selection: $unlockDate, displayedComponents: .date)
                 }
                 Section("想对未来的自己说") {
                     TextEditor(text: $bodyText)
                         .frame(minHeight: 180)
                         .font(.system(size: 15))
+                        .focused($focused, equals: .body)
+                        .overlay(alignment: .topLeading) {
+                            if bodyText.isEmpty {
+                                Text("写点什么，未来的自己再拆开")
+                                    .font(.system(size: 15))
+                                    .foregroundStyle(Palette.secondary.opacity(0.7))
+                                    .padding(.horizontal, 5).padding(.top, 8)
+                                    .allowsHitTesting(false)
+                            }
+                        }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle("新建时间胶囊")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isSealing)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
+                KeyboardDoneToolbar { focused = nil }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("取消") { dismiss() }
+                        .disabled(isSealing)
+                }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("封存") {
-                        guard !title.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-                        context.insert(TimeCapsule(title: title.trimmingCharacters(in: .whitespaces),
-                                                   body: bodyText, unlockDate: unlockDate))
-                        try? context.save()
-                        Haptics.success()
-                        dismiss()
+                    Button { seal() } label: {
+                        if isSealing {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                Text("封存中")
+                            }
+                        } else {
+                            Text("封存")
+                        }
                     }
-                    .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
+            .toast(toastMessage)
+        }
+    }
+
+    private func seal() {
+        let cleanTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let cleanBody = bodyText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanTitle.isEmpty else { return remind("给这封信起个名字吧") }
+        guard !cleanBody.isEmpty else { return remind("再给未来的自己写两句话吧") }
+        focused = nil
+        isSealing = true
+        Task {
+            // 短暂停留让「封存」有仪式感，也让键盘收起动画先走完
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            context.insert(TimeCapsule(title: cleanTitle, body: cleanBody, unlockDate: unlockDate))
+            try? context.save()
+            Haptics.success()
+            dismiss()
+        }
+    }
+
+    private func remind(_ message: String) {
+        Haptics.warning()
+        toastMessage = message
+        Task {
+            try? await Task.sleep(nanoseconds: 1_600_000_000)
+            if toastMessage == message { toastMessage = "" }
         }
     }
 }

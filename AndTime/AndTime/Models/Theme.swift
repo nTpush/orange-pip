@@ -202,6 +202,61 @@ enum Haptics {
     static func success() {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
+    static func warning() {
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+    }
+}
+
+enum Keyboard {
+    /// 收起当前正在输入的键盘
+    static func dismiss() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
+                                        to: nil, from: nil, for: nil)
+    }
+}
+
+/// 底部轻提示胶囊，表单校验与操作反馈共用（自动消失由调用方用 Task 控制）
+struct ToastPill: ViewModifier {
+    let message: String
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .bottom) {
+            if !message.isEmpty {
+                Text(message)
+                    .font(.system(size: 13, weight: .medium))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .background(Palette.text.opacity(0.85))
+                    .clipShape(Capsule())
+                    .padding(.bottom, 24)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(duration: 0.25), value: message)
+    }
+}
+
+extension View {
+    func toast(_ message: String) -> some View {
+        modifier(ToastPill(message: message))
+    }
+}
+
+/// 键盘上方的「完成」工具条
+struct KeyboardDoneToolbar: ToolbarContent {
+    let action: () -> Void
+    init(action: @escaping () -> Void = { Keyboard.dismiss() }) {
+        self.action = action
+    }
+    var body: some ToolbarContent {
+        ToolbarItem(placement: .keyboard) {
+            HStack {
+                Spacer()
+                Button("完成") { action() }
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(Palette.color("ink"))
+            }
+        }
+    }
 }
 
 enum DateKit {

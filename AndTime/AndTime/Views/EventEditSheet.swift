@@ -14,6 +14,7 @@ struct EventEditSheet: View {
     @State private var remindOn: Bool
     @State private var syncToCalendar: Bool
     @State private var statusMessage = ""
+    @State private var isSaving = false
 
     init(event: TimeEvent?) {
         self.event = event
@@ -31,6 +32,8 @@ struct EventEditSheet: View {
             Form {
                 Section("事件信息") {
                     TextField("要记下什么日子？", text: $title)
+                        .submitLabel(.done)
+                        .onSubmit { Keyboard.dismiss() }
                     DatePicker("日期", selection: $date, displayedComponents: .date)
                     Toggle("放在首页最上面", isOn: $isPinned)
                     Toggle("当天早上 9 点提醒我", isOn: $remindOn)
@@ -67,28 +70,43 @@ struct EventEditSheet: View {
                     }
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
             .navigationTitle(event == nil ? "记下新日子" : "改这个日子")
             .navigationBarTitleDisplayMode(.inline)
+            .interactiveDismissDisabled(isSaving)
             .toolbar {
+                KeyboardDoneToolbar()
                 ToolbarItem(placement: .cancellationAction) {
                     Button("取消") { dismiss() }
+                        .disabled(isSaving)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("保存") { Task { await save() } }
-                        .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
+                    Button {
+                        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                            Haptics.warning()
+                            statusMessage = "给这个日子起个名字吧"
+                            Task {
+                                try? await Task.sleep(nanoseconds: 1_600_000_000)
+                                if statusMessage == "给这个日子起个名字吧" { statusMessage = "" }
+                            }
+                            return
+                        }
+                        isSaving = true
+                        Keyboard.dismiss()
+                        Task { await save() }
+                    } label: {
+                        if isSaving {
+                            HStack(spacing: 6) {
+                                ProgressView()
+                                Text("保存中")
+                            }
+                        } else {
+                            Text("保存")
+                        }
+                    }
                 }
             }
-            .overlay(alignment: .bottom) {
-                if !statusMessage.isEmpty {
-                    Text(statusMessage)
-                        .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 18).padding(.vertical, 10)
-                        .background(Palette.text.opacity(0.85))
-                        .clipShape(Capsule())
-                        .padding(.bottom, 24)
-                }
-            }
+            .toast(statusMessage)
         }
     }
 
