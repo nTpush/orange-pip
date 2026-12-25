@@ -18,6 +18,7 @@
 | `AndTime_可替换卡片素材清单.html` | 可按需换皮的素材清单 |
 | `AndTime_商店文案.md` | App Store 描述、截图文案、审核备注 |
 | `asset_provenance/` | 素材溯源台账模板（原件不公开） |
+| `privacy.html` / `terms.html` | 公开版隐私政策与使用条款，与 App 内文本一致 |
 | `verify_offline.sh` | 离线自检脚本 |
 
 ## 本地构建
