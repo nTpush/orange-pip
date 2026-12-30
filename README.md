@@ -13,7 +13,7 @@
 
 | 路径 | 说明 |
 |---|---|
-| `AndTime/` | Xcode 工程与全部源码、素材 |
+| `AndTime.xcodeproj` / `AndTime/` | Xcode 工程与全部源码、素材 |
 | `AndTime_独立开发手记.html` | 从旧 Vue 原型到可上架的完整制作手记（含真实数字与待办） |
 | `AndTime_可替换卡片素材清单.html` | 可按需换皮的素材清单 |
 | `AndTime_商店文案.md` | App Store 描述、截图文案、审核备注 |
@@ -24,9 +24,9 @@
 
 ## 本地构建
 
-用 Xcode 打开 `AndTime/AndTime.xcodeproj`，选择 iOS 模拟器直接 Build。
+用 Xcode 打开 `AndTime.xcodeproj`，选择 iOS 模拟器直接 Build。
 
-> **字体说明**：内嵌字体为霞鹜文楷（LXGW WenKai）子集化并改名后的 `PipWenKai-Regular.ttf`（3.5 MB，含完整 GB2312 常用字，覆盖用户自填内容）与 `PipWenKai-Medium.ttf`（339 KB，仅用于固定点缀文案），共 3.87 MB，遵循 SIL OFL 1.1，授权全文见 `AndTime/AndTime/Resources/Fonts/OFL-LXGWWenKai.txt`。改名是为了遵守 OFL 的保留字体名条款；新增固定 UI 文案后需用新字重重新子集化 Medium。
+> **字体说明**：内嵌字体为霞鹜文楷（LXGW WenKai）子集化并改名后的 `PipWenKai-Regular.ttf`（3.5 MB，含完整 GB2312 常用字，覆盖用户自填内容）与 `PipWenKai-Medium.ttf`（339 KB，仅用于固定点缀文案），共 3.87 MB，遵循 SIL OFL 1.1，授权全文见 `AndTime/Resources/Fonts/OFL-LXGWWenKai.txt`。改名是为了遵守 OFL 的保留字体名条款；新增固定 UI 文案后需用新字重重新子集化 Medium。
 
 构建后可运行离线自检：
 
@@ -37,5 +37,5 @@
 ## 状态
 
 - 构建零警告，离线校验三项通过
-- 上架前仍待完成：应用名称查重、App Store Connect 上传构建与提审、真机/TestFlight 验收（字体、表情授权、公开隐私政策页与 5 张商店截图成品图均已完成）
+- 已在 App Store（中国区）上架：`小橙搭子` v1.0，2026-12-26 发布，https://apps.apple.com/cn/app/id6851925436
 - 本仓库暂无开源许可证，代码与插画版权归作者所有

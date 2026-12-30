@@ -1,6 +1,6 @@
 #!/bin/zsh
 set -euo pipefail
-ROOT="/Users/shining/WorkBuddy/2026-12-24-13-28-19/AndTime/AndTime"
+ROOT="$(cd "$(dirname "$0")" && pwd)/AndTime"
 PATTERN='URLSession|URLRequest|URL\(string:|URLComponents|NSURLSession|import Network|NWConnection|NWListener|Alamofire|Socket|http://|https://|WKWebView|ASWebAuthenticationSession|UIApplication\.shared\.open|Link\(|NSAllowsArbitraryLoads|NSAllowsLocalNetworking'
 
 echo "== 离线校验：扫描 $ROOT 下所有 Swift 源码 =="
